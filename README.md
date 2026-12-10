@@ -61,8 +61,19 @@ flutter build apk --release
 flutter install
 ```
 
-**iPhone:** you need a Mac with Xcode. Open `ios/Runner.xcworkspace`, choose your
-team under Signing, plug in the phone, and run `flutter run --release`.
+**iPhone, with a Mac:** install Xcode and Flutter, open `ios/Runner.xcworkspace`, and
+under Runner → Signing & Capabilities sign in with your Apple ID as the team. Plug in
+the iPhone, turn on Developer Mode on it (Settings → Privacy & Security), and run
+`flutter run --release`.
+
+**iPhone, without a Mac:** push this project to a GitHub repository. The workflow in
+`.github/workflows/ios.yml` builds an unsigned `Gutter.ipa` on GitHub's Mac machines.
+Download it from the run's Artifacts, then install it with a sideloading tool such as
+Sideloadly or AltStore, which signs it with your Apple ID.
+
+With a free Apple ID, iOS lets a self-installed app run for 7 days before it must be
+re-signed (AltStore can do this automatically). A paid Apple Developer account
+($99/year) extends that to a year and allows TestFlight.
 
 ## Project layout
 
