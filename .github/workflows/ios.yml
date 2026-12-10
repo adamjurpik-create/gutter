@@ -1,0 +1,32 @@
+# Builds an unsigned iPhone app (Gutter.ipa) on GitHub's macOS machines.
+# Download it from the run's "Artifacts" section, then install it on your
+# iPhone with a sideloading tool such as Sideloadly or AltStore, which signs
+# it with your Apple ID.
+name: Build iOS app
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.2
+      - run: flutter pub get
+      - run: flutter test
+      - run: flutter build ios --release --no-codesign
+      - name: Package IPA
+        run: |
+          mkdir Payload
+          cp -R build/ios/iphoneos/Runner.app Payload/
+          zip -qry Gutter.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Gutter-ipa
+          path: Gutter.ipa
